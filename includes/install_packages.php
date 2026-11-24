@@ -539,7 +539,10 @@ if( !empty( $_REQUEST['cancel'] ) ) {
 		$gBitInstaller->mPrefs = '';
 		$gBitInstaller->loadConfig();
 
-		$gBitInstaller->mDb->query( "DELETE FROM `".BIT_DB_PREFIX."kernel_config` WHERE `package`=?", [ $package ] );
+		// Deliberately no "DELETE FROM kernel_config WHERE package=?" here. This used to run with whatever
+		// $package the loop above last left behind - the last package in the list, so 'wiki' - and so wiped that
+		// package's whole configuration (package_wiki included) on every install run, and for the packages being
+		// installed would have removed the package_<name> / version rows stored a few lines up.
 		// ---------------------- 5. ----------------------
 		// run the defaults through afterwards so we can be sure all tables needed have been created
 		foreach( array_keys( $gBitInstaller->mPackages ) as $package ) {
