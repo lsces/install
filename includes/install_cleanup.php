@@ -48,11 +48,7 @@ foreach ( array_keys( $gBitInstaller->mPermHash ) as $perm ) {
 }
 
 // the role each permission level is granted to by default
-$permMap = [];
-$permMap['basic'] = ANONYMOUS_TEAM_ID;
-$permMap['registered'] = 3;
-$permMap['editors'] = 2;
-$permMap['admin'] = 1;
+$permMap = $gBitUser->getLevelRoles();
 
 // permissions no role holds, typically those a package's install has just seeded, are given to the role
 // of their level. like the level update above this is done without consulting the user.

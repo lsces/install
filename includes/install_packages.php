@@ -671,10 +671,9 @@ if( !empty( $_REQUEST['cancel'] ) ) {
 				$gBitUser->mDb->query( "INSERT INTO `".BIT_DB_PREFIX."users_roles` (`user_id`, `role_id`, `role_name`,`role_desc`) VALUES ( ".ROOT_USER_ID.", 2, 'Editors','Site  Editors')" );
 				$gBitUser->mDb->query( "INSERT INTO `".BIT_DB_PREFIX."users_roles` (`user_id`, `role_id`, `role_name`,`role_desc`,`is_default`) VALUES ( ".ROOT_USER_ID.", 3, 'Registered', 'Users logged into the system', 'y')" );
 
-				$gBitUser->assignLevelPermissions( ANONYMOUS_TEAM_ID, 'basic' );
-				$gBitUser->assignLevelPermissions( 3, 'registered' );
-				$gBitUser->assignLevelPermissions( 2, 'editors' );
-				$gBitUser->assignLevelPermissions( 1, 'admin' );
+				foreach( $gBitUser::LEVEL_ROLES as $level => $roleId ) {
+					$gBitUser->assignLevelPermissions( $roleId, $level );
+				}
 
 				// Create 'Anonymous' user has id= -1 just like phpBB
 				$storeHash = [
