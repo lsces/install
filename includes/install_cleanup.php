@@ -56,11 +56,14 @@ $permMap['admin'] = 1;
 
 // permissions no role holds, typically those a package's install has just seeded, are given to the role
 // of their level. like the level update above this is done without consulting the user.
+$grantedPerms = [];
 foreach( $gBitUser->getUnassignedPerms() as $perm => $permInfo ) {
 	if( !empty( $permMap[$permInfo['perm_level']] ) ) {
 		$gBitUser->assignPermissionToRole( $perm, $permMap[$permInfo['perm_level']] );
+		$grantedPerms[] = [ 'perm_name' => $perm, 'package' => $permInfo['package'], 'perm_level' => $permInfo['perm_level'], 'role_id' => $permMap[$permInfo['perm_level']] ];
 	}
 }
+$gBitSmarty->assign( 'grantedPerms', $grantedPerms );
 
 // compare both perm arrays with each other and work out what permissions need
 // to be added and which ones removed

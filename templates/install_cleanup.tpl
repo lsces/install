@@ -78,6 +78,18 @@
 
 
 	{legend legend="Fix Permissioning"}
+		{if $grantedPerms}
+			<p class="alert alert-info">
+				These permissions were not assigned to any role and have now been given to the role of their default level.
+				Check them on the {smartlink ititle="Permission Maintenance" ipackage=users ifile="admin/role_permissions.php"} page.
+			</p>
+			<table class="data">
+				<tr><th>Permission</th><th>Package</th><th>Level</th><th>Role</th></tr>
+				{foreach from=$grantedPerms item=perm}
+					<tr class="{cycle values="odd,even"}"><td>{$perm.perm_name}</td><td>{$perm.package}</td><td>{$perm.perm_level}</td><td>{$perm.role_id}</td></tr>
+				{/foreach}
+			</table>
+		{/if}
 		{if $delPerms or $insPerms}
 			<p class="alert alert-block">
 				Some permissions require your attention.
@@ -129,7 +141,7 @@
 			{/if}
 		</table>
 		{/if}
-		{if empty( $insPerms ) and empty( $delPerms )}
+		{if empty( $insPerms ) and empty( $delPerms ) and empty( $grantedPerms )}
 			<p class="alert alert-success">
 				The permissioning system in your installation is up to date and does not require any adjustments. Even though this is true, we recommend you visit the {smartlink ititle="Permission Maintenance" ipackage=users ifile="admin/role_permissions.php"} page at some point to ensure that all permissions are active.
 			</p>
