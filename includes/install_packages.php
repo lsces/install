@@ -444,6 +444,20 @@ if( !empty( $_REQUEST['cancel'] ) ) {
 							}
 						}
 					}
+
+					// Groups and items shared by all of a package's types are seeded on the package's own name as the
+					// content type (stock's 'stock', shared by stockassembly and stockcomponent), which no class reports
+					// as its guid, so remove those rows by the package name as well.
+					foreach( [ 'liberty_xref_item', 'liberty_xref_group' ] as $table ) {
+						$delete = "
+							DELETE FROM `".$tablePrefix.$table."`
+							WHERE `content_type_guid`=?";
+						$ret = $gBitInstaller->mDb->query( $delete, [ $package ] );
+						if (!$ret) {
+							$errors[] = "Error deleting $table for package ". $package;
+							$failedcommands[] = $delete." ".$package;
+						}
+					}
 				}
 
 				// now we can start removing content if requested
