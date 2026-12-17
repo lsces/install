@@ -47,6 +47,21 @@ foreach ( array_keys( $gBitInstaller->mPermHash ) as $perm ) {
 	}
 }
 
+// the role each permission level is granted to by default
+$permMap = [];
+$permMap['basic'] = ANONYMOUS_TEAM_ID;
+$permMap['registered'] = 3;
+$permMap['editors'] = 2;
+$permMap['admin'] = 1;
+
+// permissions no role holds, typically those a package's install has just seeded, are given to the role
+// of their level. like the level update above this is done without consulting the user.
+foreach( $gBitUser->getUnassignedPerms() as $perm => $permInfo ) {
+	if( !empty( $permMap[$permInfo['perm_level']] ) ) {
+		$gBitUser->assignPermissionToRole( $perm, $permMap[$permInfo['perm_level']] );
+	}
+}
+
 // compare both perm arrays with each other and work out what permissions need
 // to be added and which ones removed
 $insPerms = $delPerms = [];
@@ -121,11 +136,6 @@ if( !empty(  $_REQUEST['resolve_conflicts'] ) ) {
 	}
 	// === Permissions
 	$fixedPermissions = [];
-	$permMap = [];
-	$permMap['basic'] = ANONYMOUS_TEAM_ID;
-	$permMap['registered'] = 3;
-	$permMap['editors'] = 2;
-	$permMap['admin'] = 1;
 	if( !empty( $_REQUEST['perms'] ) ) {
 		foreach( $_REQUEST['perms'] as $perm ) {
 			if( !empty( $delPerms[$perm] )) {

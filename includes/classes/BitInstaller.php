@@ -41,6 +41,19 @@ class BitInstaller extends BitSystem {
 	}
 
 	/**
+	 * The installer is never cached: it exists to make changes, and a cached copy
+	 * carries mPackages, including every package's registered schema defaults, from
+	 * one request into the next, where the schema files append them again.
+	 */
+	public static function isCacheableClass() {
+		return false;
+	}
+
+	public function isCacheableObject() {
+		return false;
+	}
+
+	/**
 	 * loadAllUpgradeFiles load upgrade files from all packages that are installed
 	 *
 	 * @access public
