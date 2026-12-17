@@ -61,6 +61,27 @@ if( !empty( $_REQUEST['cancel'] ) ) {
 		return FALSE;
 	}
 
+	// Removing a package takes away what the packages that require it are working from (contacts for accounts and
+	// food, say). Stop unless those packages are being removed in the same run.
+	if( $method != 'install' ) {
+		$blocked = [];
+		foreach( $_REQUEST['packages'] as $package ) {
+			foreach( $gBitInstaller->mRequirements as $dependent => $needs ) {
+				if( isset( $needs[$package] ) && $dependent != $package && !empty( $gBitInstaller->mPackages[$dependent]['installed'] ) && !in_array( $dependent, $_REQUEST['packages'] ) ) {
+					$blocked[$package][] = $dependent;
+				}
+			}
+		}
+		if( $blocked ) {
+			$messages = [];
+			foreach( $blocked as $package => $dependents ) {
+				$messages[] = $package.' is required by '.implode( ', ', $dependents );
+			}
+			$gBitSmarty->assign( 'warning', 'Nothing has been changed. Packages still in use by other installed packages cannot be removed: '.implode( '; ', $messages ).'. Remove those packages in the same run, or leave these in place.' );
+			return FALSE;
+		}
+	}
+
 	if( $gBitDbType == 'sybase' ) {
 		// avoid database change messages
 		ini_set('sybct.min_server_severity', '11');
