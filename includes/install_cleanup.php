@@ -60,7 +60,7 @@ $grantedPerms = [];
 foreach( $gBitUser->getUnassignedPerms() as $perm => $permInfo ) {
 	if( !empty( $permMap[$permInfo['perm_level']] ) ) {
 		$gBitUser->assignPermissionToRole( $perm, $permMap[$permInfo['perm_level']] );
-		$grantedPerms[] = [ 'perm_name' => $perm, 'package' => $permInfo['package'], 'perm_level' => $permInfo['perm_level'], 'role_id' => $permMap[$permInfo['perm_level']] ];
+		$grantedPerms[] = [ 'perm_name' => $perm, 'package' => $permInfo['package'], 'perm_level' => $permInfo['perm_level'], 'role_name' => $gBitUser::getRoleNameFromId( $permMap[$permInfo['perm_level']] ) ];
 	}
 }
 $gBitSmarty->assign( 'grantedPerms', $grantedPerms );

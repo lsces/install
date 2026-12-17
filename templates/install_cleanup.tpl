@@ -86,7 +86,7 @@
 			<table class="data">
 				<tr><th>Permission</th><th>Package</th><th>Level</th><th>Role</th></tr>
 				{foreach from=$grantedPerms item=perm}
-					<tr class="{cycle values="odd,even"}"><td>{$perm.perm_name}</td><td>{$perm.package}</td><td>{$perm.perm_level}</td><td>{$perm.role_id}</td></tr>
+					<tr class="{cycle values="odd,even"}"><td>{$perm.perm_name}</td><td>{$perm.package}</td><td>{$perm.perm_level}</td><td>{$perm.role_name}</td></tr>
 				{/foreach}
 			</table>
 		{/if}
